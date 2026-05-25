@@ -15,6 +15,7 @@ import Alert from './models/Alert.js';
 import Group from './models/Group.js';
 import Settings from './models/Settings.js';
 import Analytics from './models/Analytics.js';
+import apiV2Router from './api_v2.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -133,6 +134,9 @@ io.on('connection', (socket) => {
 });
 
 // REST API Routes
+
+// V2 JSON-First Routes
+app.use('/api/v2', apiV2Router);
 
 // Get all data
 app.get('/api/data', async (req, res) => {
