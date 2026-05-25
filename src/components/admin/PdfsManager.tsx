@@ -6,7 +6,7 @@ import { useLinks } from '../../hooks/useLinks';
 
 const PdfsManager: React.FC = () => {
   const { pdfs, addPdf, removePdf } = useLinks();
-  const [isUploading, setIsUploading] = useState(false);
+  const [, setIsUploading] = useState(false);
 
   const handleUpload = async (files: File[]) => {
     setIsUploading(true);

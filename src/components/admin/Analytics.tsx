@@ -154,7 +154,7 @@ const Analytics: React.FC = () => {
           Popular Content
         </h3>
         <div className="space-y-4">
-          {analytics.popularContent.map((content: any, index) => (
+          {analytics.popularContent.map((content: { id: string; title: string; views: number; type: string }, index) => (
             <div
               key={content.id}
               className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg"

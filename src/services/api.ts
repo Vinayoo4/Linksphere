@@ -85,7 +85,7 @@ export const analyticsApi = {
 // Settings API
 export const settingsApi = {
   get: () => api.get('/settings'),
-  update: (data: any) => api.put('/settings', data),
+  update: (data: Record<string, unknown>) => api.put('/settings', data),
 };
 
 // Search API

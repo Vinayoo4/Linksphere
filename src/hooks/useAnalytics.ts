@@ -3,30 +3,19 @@ import { useLinks } from './useLinks';
 
 export const useAnalytics = () => {
   const { links, pdfs, news, alerts, groups } = useLinks();
-  const [analytics, setAnalytics] = useState({
+  const [analytics, setAnalytics] = useState<{
+    totalViews: number;
+    engagement: number;
+    popularContent: { id: string; title: string; views: number; type: string }[];
+    contentGrowth: { week: number; content: number }[] | { date: string; count: number }[];
+    userActivity: { day: string; active: number }[] | { hour: string; activeUsers: number }[];
+  }>({
     totalViews: 0,
     engagement: 0,
     popularContent: [],
     contentGrowth: [],
     userActivity: []
   });
-
-  useEffect(() => {
-    // Calculate analytics based on content
-    const totalContent = links.length + pdfs.length + news.length + alerts.length + groups.length;
-    const engagement = calculateEngagement();
-    const popular = findPopularContent();
-    const growth = calculateContentGrowth();
-    const activity = calculateUserActivity();
-
-    setAnalytics({
-      totalViews: totalContent * 100, // Simulated views
-      engagement,
-      popularContent: popular,
-      contentGrowth: growth,
-      userActivity: activity
-    });
-  }, [links, pdfs, news, alerts, groups]);
 
   const calculateEngagement = () => {
     // Simulated engagement calculation
@@ -61,6 +50,24 @@ export const useAnalytics = () => {
       active: Math.floor(Math.random() * 1000)
     }));
   };
+
+  useEffect(() => {
+    // Calculate analytics based on content
+    const totalContent = links.length + pdfs.length + news.length + alerts.length + groups.length;
+    const engagement = calculateEngagement();
+    const popular = findPopularContent();
+    const growth = calculateContentGrowth();
+    const activity = calculateUserActivity();
+
+    setAnalytics({
+      totalViews: totalContent * 100, // Simulated views
+      engagement,
+      popularContent: popular,
+      contentGrowth: growth,
+      userActivity: activity
+    });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [links, pdfs, news, alerts, groups]);
 
   return analytics;
 };

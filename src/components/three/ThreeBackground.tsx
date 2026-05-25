@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../hooks/useTheme';
 
 const MovingSpheres = () => {
   const { theme } = useTheme();
@@ -13,7 +13,6 @@ const MovingSpheres = () => {
     }
   });
 
-  const darkColor = '#4c1d95'; // primary-900
   const lightColor = '#8b5cf6'; // primary-500
   const secondaryColor = '#0ea5e9'; // secondary-500
   const accentColor = '#ec4899'; // accent-500
@@ -23,33 +22,61 @@ const MovingSpheres = () => {
       {[...Array(8)].map((_, i) => {
         const radius = 4 + i * 0.5;
         const speed = 0.1 - i * 0.01;
-        const sphereRef = useRef<THREE.Mesh>(null);
         const sphereScale = 0.1 + Math.random() * 0.3;
         const baseColor = i % 3 === 0 ? lightColor : i % 3 === 1 ? secondaryColor : accentColor;
         
-        useFrame(({ clock }) => {
-          if (sphereRef.current) {
-            const t = clock.getElapsedTime() * speed;
-            sphereRef.current.position.x = radius * Math.sin(t);
-            sphereRef.current.position.z = radius * Math.cos(t);
-            sphereRef.current.position.y = Math.sin(t * 2) * 1.5;
-          }
-        });
-
         return (
-          <mesh key={i} ref={sphereRef} scale={[sphereScale, sphereScale, sphereScale]}>
-            <sphereGeometry args={[1, 32, 32]} />
-            <meshStandardMaterial 
-              color={baseColor}
-              transparent
-              opacity={theme === 'dark' ? 0.6 : 0.3}
-              roughness={0.5}
-              metalness={0.8}
-            />
-          </mesh>
+          <MovingSphere
+            key={i}
+            radius={radius}
+            speed={speed}
+            sphereScale={sphereScale}
+            baseColor={baseColor}
+            theme={theme}
+          />
         );
       })}
     </group>
+  );
+};
+
+interface MovingSphereProps {
+  radius: number;
+  speed: number;
+  sphereScale: number;
+  baseColor: string;
+  theme: string;
+}
+
+const MovingSphere: React.FC<MovingSphereProps> = ({
+  radius,
+  speed,
+  sphereScale,
+  baseColor,
+  theme,
+}) => {
+  const sphereRef = useRef<THREE.Mesh>(null);
+
+  useFrame(({ clock }) => {
+    if (sphereRef.current) {
+      const t = clock.getElapsedTime() * speed;
+      sphereRef.current.position.x = radius * Math.sin(t);
+      sphereRef.current.position.z = radius * Math.cos(t);
+      sphereRef.current.position.y = Math.sin(t * 2) * 1.5;
+    }
+  });
+
+  return (
+    <mesh ref={sphereRef} scale={[sphereScale, sphereScale, sphereScale]}>
+      <sphereGeometry args={[1, 32, 32]} />
+      <meshStandardMaterial
+        color={baseColor}
+        transparent
+        opacity={theme === 'dark' ? 0.6 : 0.3}
+        roughness={0.5}
+        metalness={0.8}
+      />
+    </mesh>
   );
 };
 

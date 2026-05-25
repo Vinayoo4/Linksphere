@@ -60,7 +60,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
 
   const config = getCategoryConfig();
 
-  const onDrop = useCallback((acceptedFiles: File[], rejectedFiles: any[]) => {
+  const onDrop = useCallback((acceptedFiles: File[], rejectedFiles: { file: File, errors: { message: string }[] }[]) => {
     if (rejectedFiles.length > 0) {
       const errors = rejectedFiles.map(file => {
         const error = file.errors[0];
@@ -91,7 +91,7 @@ const FileUpload: React.FC<FileUploadProps> = ({
       await onUpload(files);
       setFiles([]);
       setError(null);
-    } catch (err) {
+    } catch {
       setError('Error uploading files. Please try again.');
     }
   };

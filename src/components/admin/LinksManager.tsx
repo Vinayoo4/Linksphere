@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link as LinkIcon, Trash2, ExternalLink, Edit, Save, X, Plus, Upload } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLinks } from '../../hooks/useLinks';

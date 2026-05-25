@@ -8,7 +8,7 @@ const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || window.location.origin;
 interface ContentUpdate {
   type: 'links' | 'pdfs' | 'news' | 'alerts' | 'groups';
   action: 'add' | 'update' | 'delete';
-  content: any;
+  content: { [key: string]: unknown; id: string; title?: string; name?: string; type?: string };
 }
 
 export const useRealtime = () => {
@@ -81,10 +81,10 @@ export const useRealtime = () => {
       switch (type) {
         case 'links':
           if (action === 'add') {
-            addLink(content);
+            addLink(content as unknown as import('../types').Link);
             toast.success(`New link added: ${content.title}`);
           } else if (action === 'update') {
-            updateLink(content);
+            updateLink(content as unknown as import('../types').Link);
             toast.success(`Link updated: ${content.title}`);
           } else if (action === 'delete') {
             removeLink(content.id);
@@ -94,7 +94,7 @@ export const useRealtime = () => {
           
         case 'pdfs':
           if (action === 'add') {
-            addPdf(content);
+            addPdf(content as unknown as import('../types').Pdf);
             toast.success(`New PDF added: ${content.title}`);
           } else if (action === 'delete') {
             removePdf(content.id);
@@ -104,10 +104,10 @@ export const useRealtime = () => {
           
         case 'news':
           if (action === 'add') {
-            addNews(content);
+            addNews(content as unknown as import('../types').News);
             toast.success(`News article added: ${content.title}`);
           } else if (action === 'update') {
-            updateNews(content);
+            updateNews(content as unknown as import('../types').News);
             toast.success(`News updated: ${content.title}`);
           } else if (action === 'delete') {
             removeNews(content.id);
@@ -117,12 +117,12 @@ export const useRealtime = () => {
           
         case 'alerts':
           if (action === 'add') {
-            addAlert(content);
+            addAlert(content as unknown as import('../types').Alert);
             toast.success(`New alert: ${content.title}`, {
               icon: content.type === 'error' ? '🚨' : content.type === 'warning' ? '⚠️' : 'ℹ️'
             });
           } else if (action === 'update') {
-            updateAlert(content);
+            updateAlert(content as unknown as import('../types').Alert);
             toast.success(`Alert updated: ${content.title}`);
           } else if (action === 'delete') {
             removeAlert(content.id);
@@ -132,10 +132,10 @@ export const useRealtime = () => {
           
         case 'groups':
           if (action === 'add') {
-            addGroup(content);
+            addGroup(content as unknown as import('../types').Group);
             toast.success(`New group created: ${content.name}`);
           } else if (action === 'update') {
-            updateGroup(content);
+            updateGroup(content as unknown as import('../types').Group);
             toast.success(`Group updated: ${content.name}`);
           } else if (action === 'delete') {
             removeGroup(content.id);
@@ -168,10 +168,17 @@ export const useRealtime = () => {
       console.log('🔌 Disconnecting from server...');
       socketInstance.disconnect();
     };
-  }, []);
+  }, [
+    setLinks, setPdfs, setNews, setAlerts, setGroups,
+    addLink, updateLink, removeLink,
+    addPdf, removePdf,
+    addNews, updateNews, removeNews,
+    addAlert, updateAlert, removeAlert,
+    addGroup, updateGroup, removeGroup
+  ]);
 
   // Emit content updates
-  const emitContentUpdate = useCallback((type: string, action: string, content: any) => {
+  const emitContentUpdate = useCallback((type: string, action: string, content: unknown) => {
     if (socket && isConnected) {
       console.log('📤 Emitting content update:', { type, action, content });
       socket.emit('update-content', { type, action, content });
@@ -179,14 +186,14 @@ export const useRealtime = () => {
   }, [socket, isConnected]);
 
   // Emit analytics updates
-  const emitAnalyticsUpdate = useCallback((analytics: any) => {
+  const emitAnalyticsUpdate = useCallback((analytics: unknown) => {
     if (socket && isConnected) {
       socket.emit('update-analytics', analytics);
     }
   }, [socket, isConnected]);
 
   // Emit settings updates
-  const emitSettingsUpdate = useCallback((settings: any) => {
+  const emitSettingsUpdate = useCallback((settings: unknown) => {
     if (socket && isConnected) {
       socket.emit('update-settings', settings);
     }

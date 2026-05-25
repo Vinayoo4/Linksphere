@@ -7,7 +7,7 @@ import { Alert } from '../../types';
 
 const AlertsManager: React.FC = () => {
   const { alerts, addAlert, removeAlert } = useLinks();
-  const [isUploading, setIsUploading] = useState(false);
+  const [, setIsUploading] = useState(false);
 
   const handleUpload = async (files: File[]) => {
     setIsUploading(true);
