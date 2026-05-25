@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { useTheme } from '../../context/ThemeContext';
+import { useTheme } from '../../hooks/useTheme';
 
 const FloatingCubes = () => {
   const { theme } = useTheme();
@@ -20,7 +20,6 @@ const FloatingCubes = () => {
   return (
     <group ref={groupRef}>
       {[...Array(12)].map((_, i) => {
-        const cubeRef = useRef<THREE.Mesh>(null);
         const scale = 0.5 + Math.random() * 0.5;
         const position = [
           (Math.random() - 0.5) * 10,
@@ -33,34 +32,71 @@ const FloatingCubes = () => {
           Math.random() * Math.PI
         ];
         
-        useFrame(({ clock }) => {
-          if (cubeRef.current) {
-            cubeRef.current.rotation.x = Math.sin(clock.getElapsedTime() * 0.2 + i) * 0.3;
-            cubeRef.current.rotation.y = Math.cos(clock.getElapsedTime() * 0.2 + i) * 0.3;
-            cubeRef.current.position.y = position[1] + Math.sin(clock.getElapsedTime() * 0.5 + i) * 0.5;
-          }
-        });
-
         return (
-          <mesh
+          <FloatingCube
             key={i}
-            ref={cubeRef}
-            position={position}
-            rotation={rotation}
+            index={i}
+            position={position as [number, number, number]}
+            rotation={rotation as [number, number, number]}
             scale={[scale, scale, scale]}
-          >
-            <boxGeometry args={[1, 1, 1]} />
-            <meshStandardMaterial
-              color={i % 3 === 0 ? lightColor : i % 3 === 1 ? darkColor : accentColor}
-              transparent
-              opacity={theme === 'dark' ? 0.6 : 0.3}
-              roughness={0.3}
-              metalness={0.8}
-            />
-          </mesh>
+            lightColor={lightColor}
+            darkColor={darkColor}
+            accentColor={accentColor}
+            theme={theme}
+          />
         );
       })}
     </group>
+  );
+};
+
+interface FloatingCubeProps {
+  index: number;
+  position: [number, number, number];
+  rotation: [number, number, number];
+  scale: [number, number, number];
+  lightColor: string;
+  darkColor: string;
+  accentColor: string;
+  theme: string;
+}
+
+const FloatingCube: React.FC<FloatingCubeProps> = ({
+  index,
+  position,
+  rotation,
+  scale,
+  lightColor,
+  darkColor,
+  accentColor,
+  theme,
+}) => {
+  const cubeRef = useRef<THREE.Mesh>(null);
+
+  useFrame(({ clock }) => {
+    if (cubeRef.current) {
+      cubeRef.current.rotation.x = Math.sin(clock.getElapsedTime() * 0.2 + index) * 0.3;
+      cubeRef.current.rotation.y = Math.cos(clock.getElapsedTime() * 0.2 + index) * 0.3;
+      cubeRef.current.position.y = position[1] + Math.sin(clock.getElapsedTime() * 0.5 + index) * 0.5;
+    }
+  });
+
+  return (
+    <mesh
+      ref={cubeRef}
+      position={position}
+      rotation={rotation}
+      scale={scale}
+    >
+      <boxGeometry args={[1, 1, 1]} />
+      <meshStandardMaterial
+        color={index % 3 === 0 ? lightColor : index % 3 === 1 ? darkColor : accentColor}
+        transparent
+        opacity={theme === 'dark' ? 0.6 : 0.3}
+        roughness={0.3}
+        metalness={0.8}
+      />
+    </mesh>
   );
 };
 

@@ -7,7 +7,7 @@ import { Group } from '../../types';
 
 const GroupsManager: React.FC = () => {
   const { groups, addGroup, removeGroup } = useLinks();
-  const [isUploading, setIsUploading] = useState(false);
+  const [, setIsUploading] = useState(false);
 
   const handleUpload = async (files: File[]) => {
     setIsUploading(true);

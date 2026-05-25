@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Routes, Route, Link, useLocation, Navigate } from 'react-router-dom';
-import { LayoutGrid, FileText, Link as LinkIcon, Newspaper, Bell, Users, Calendar, Shield, Settings, Search, Upload, Filter, Activity, TrendingUp, Users as UsersIcon, FileCheck } from 'lucide-react';
+import { LayoutGrid, FileText, Link as LinkIcon, Newspaper, Bell, Users, Calendar, Shield, Settings, Search, Upload, Activity, TrendingUp, Users as UsersIcon, FileCheck } from 'lucide-react';
 import LinksManager from './LinksManager';
 import PdfsManager from './PdfsManager';
 import NewsManager from './NewsManager';
@@ -291,7 +291,7 @@ const Overview: React.FC = () => {
         <div className="p-6 rounded-xl bg-white dark:bg-gray-800 shadow-sm">
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Recent Activity</h3>
           <div className="space-y-4">
-            {recentActivity.map((item: any, index) => (
+            {recentActivity.map((item: { id: string; action: string; title: string; time: string; icon: React.ReactNode }, index) => (
               <motion.div
                 key={item.id}
                 initial={{ opacity: 0, x: -20 }}

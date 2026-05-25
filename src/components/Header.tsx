@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext';
+import { useTheme } from '../hooks/useTheme';
 import { Moon, Sun } from 'lucide-react';
 
 const Header: React.FC = () => {

@@ -10,7 +10,7 @@ interface NewsSectionProps {
 }
 
 const NewsSection: React.FC<NewsSectionProps> = ({ news }) => {
-  const item = {
+  const itemVariant = {
     hidden: { opacity: 0, y: 20 },
     show: { opacity: 1, y: 0 }
   };
@@ -26,7 +26,7 @@ const NewsSection: React.FC<NewsSectionProps> = ({ news }) => {
       
       <div className="grid gap-4 mt-4">
         {news.map((item) => (
-          <motion.div key={item.id} variants={item}>
+          <motion.div key={item.id} variants={itemVariant}>
             <Card 
               variant="glass" 
               className="hover:bg-gray-50 dark:hover:bg-gray-800/90"

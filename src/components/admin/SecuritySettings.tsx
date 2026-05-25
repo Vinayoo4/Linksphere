@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Shield, Key, Lock, Smartphone } from 'lucide-react';
+import { Shield, Key, Smartphone } from 'lucide-react';
 
 const SecuritySettings: React.FC = () => {
   const [currentPin, setCurrentPin] = useState('');

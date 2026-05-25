@@ -6,7 +6,7 @@ import LinkTree from './components/LinkTree';
 import AdminDashboard from './components/admin/AdminDashboard';
 import ThreeBackground from './components/three/ThreeBackground';
 import AdminBackground from './components/three/AdminBackground';
-import { ThemeProvider } from './context/ThemeContext';
+import { ThemeProvider } from './context/ThemeProvider';
 import { useAuth } from './hooks/useAuth';
 import { useRealtime } from './hooks/useRealtime';
 import { dataApi } from './services/api';
