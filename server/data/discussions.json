@@ -1,0 +1,12 @@
+[
+  {
+    "id": "thr_001",
+    "targetId": "nsl_001",
+    "targetType": "newsletter",
+    "authorId": "usr_001",
+    "content": "Great insights on Vue 3!",
+    "createdAt": "2023-10-25T11:00:00Z",
+    "status": "approved",
+    "replies": []
+  }
+]

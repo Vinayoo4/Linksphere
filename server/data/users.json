@@ -1,0 +1,14 @@
+[
+  {
+    "id": "usr_001",
+    "email": "founder@example.com",
+    "passwordHash": "$2b$10$...",
+    "role": "premium",
+    "profile": {
+      "name": "Jane Doe",
+      "bio": "Building micro-SaaS.",
+      "expertise": ["vue", "marketing"]
+    },
+    "joinDate": "2023-01-15T00:00:00Z"
+  }
+]

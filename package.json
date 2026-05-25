@@ -5,9 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "dev:vue": "concurrently \"npm run server\" \"npm run client:vue\"",
     "client": "vite",
+    "client:vue": "cd community-client && npm run dev",
     "server": "nodemon server/index.js",
-    "build": "vite build",
+    "build": "vite build && cd community-client && npm run build",
     "lint": "eslint .",
     "preview": "vite preview"
   },

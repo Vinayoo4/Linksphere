@@ -1,0 +1,21 @@
+[
+  {
+    "id": "nsl_001",
+    "title": "The Solo Founder's Stack",
+    "publishDate": "2023-10-25T10:00:00Z",
+    "status": "published",
+    "isPremium": false,
+    "tags": ["startups", "tools"],
+    "content": {
+      "intro": "Welcome to issue #1: The optimal tech stack for solo founders.",
+      "sections": [
+        { "heading": "Tool of the week", "body": "Vue 3 is great..." }
+      ]
+    },
+    "sponsorSlot": {
+      "name": "Acme Corp",
+      "url": "https://acme.com",
+      "copy": "Build faster with Acme."
+    }
+  }
+]
